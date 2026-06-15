@@ -18,7 +18,7 @@ export default function Home() {
     if (data.data && data.data.length > 0) {
       setGif(data.data[0].images.fixed_height.url);
     } else {
-      alert("No se encontró ningún GIF para esa palabra");
+      alert("No se encontró ningún GIF");
     }
     setLoading(false);
   };
@@ -54,11 +54,14 @@ export default function Home() {
         
         {gif && (
           <div className="mt-4 border border-purple-100 rounded-xl p-2 bg-purple-50 w-full shadow-inner">
-            <img 
-              src={gif} 
-              alt="gif resultado" 
-              className="w-full h-auto rounded-lg shadow-sm mx-auto" 
-            />
+            {/* He añadido el Enlace para abrir el GIF en otra pestaña */}
+            <a href={gif} target="_blank" rel="noopener noreferrer" className="block cursor-pointer">
+              <img 
+                src={gif} 
+                alt="gif resultado" 
+                className="w-full h-auto rounded-lg shadow-sm mx-auto hover:opacity-80 transition-opacity" 
+              />
+            </a>
           </div>
         )}
         
